@@ -65,7 +65,6 @@
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
-
     -webkit-overflow-scrolling: touch;
   }
 
@@ -74,7 +73,7 @@
   }
 
   .pagination button {
-    flex: 0 0 auto; /* 🔑 REQUIRED FOR MOBILE SCROLL */
+    flex: 0 0 auto;
     padding: 6px 12px;
     border-radius: 6px;
     border: 1px solid #ddd;
@@ -111,11 +110,10 @@
         <th>Sl. No.</th>
         <th>Name of the Student</th>
         <th>Graduated College</th>
-        <th>Admitted to University</th>
+        <th>Scholarship Award</th>
+        <th>Admitted University</th>
         <th>Program</th>
         <th>Country</th>
-        <th>QS Ranking</th>
-        <th>US News Ranking</th>
       </tr>
     </thead>
     <tbody id="tableBody"></tbody>
@@ -129,7 +127,7 @@
   let currentPage = 1;
   let data = [];
 
-  fetch("admits-2025.csv")
+  fetch("scholarships-2025.csv")
     .then(res => res.text())
     .then(text => {
       const rows = text
@@ -139,16 +137,15 @@
 
       data = rows
         .map(r => r.split(","))
-        .filter(r => r.length >= 8)
+        .filter(r => r.length >= 7)
         .map(r => ({
           sl: r[0],
           name: r[1],
           college: r[2],
-          university: r[3],
-          program: r[4],
-          country: r[5],
-          qs: r[6],
-          us: r[7]
+          scholarship: r[3],
+          university: r[4],
+          program: r[5],
+          country: r[6]
         }));
 
       renderTable();
@@ -168,11 +165,10 @@
           <td>${row.sl}</td>
           <td>${row.name}</td>
           <td>${row.college}</td>
+          <td>${row.scholarship}</td>
           <td>${row.university}</td>
           <td>${row.program}</td>
           <td>${row.country}</td>
-          <td>${row.qs}</td>
-          <td>${row.us}</td>
         </tr>
       `;
     });
@@ -192,7 +188,7 @@
         currentPage = i;
         renderTable();
         renderPagination();
-        pagination.scrollLeft = btn.offsetLeft - 40; // mobile polish
+        pagination.scrollLeft = btn.offsetLeft - 40;
       };
       pagination.appendChild(btn);
     }
